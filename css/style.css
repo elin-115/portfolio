@@ -321,6 +321,7 @@ code { font-size: .9em; padding: .1em .35em; border-radius: 4px; background: var
 
   /* 이력서 PDF: 프로젝트 상세 대신 요약 표 / 포트폴리오 PDF: 경력·학력은 빼고 프로젝트 상세 */
   html[data-print="resume"] .print-resume-only { display: block; }
+  html[data-print="resume"] .facts,
   html[data-print="resume"] #projects { display: none; }
   html[data-print="resume"] #career { break-before: page; }
   html[data-print="portfolio"] .facts,
@@ -335,3 +336,10 @@ code { font-size: .9em; padding: .1em .35em; border-radius: 4px; background: var
   .chart, .diagram, .compare, .flow, .meta, .more, .points li, .project__summary, .stats, .facts, .timeline li, .list li, .links, .grid2 > div, .about p { break-inside: avoid; }
   .section__title, .project__title, .project__summary, .group, .eyebrow { break-after: avoid; }
 }
+
+/* Pair n Care 화면 캡처 */
+.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 24px 0 8px; align-items: start; }
+.shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.shots figcaption { margin-top: 8px; color: var(--sub); font-size: 13px; }
+@media (max-width: 720px) { .shots { gap: 8px; } }
+@media print { .shots { width: 70%; break-inside: avoid; } }
