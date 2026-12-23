@@ -14,21 +14,6 @@
   --radius: 14px;
   --wrap: 880px;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111418;
-    --bg-alt: #181c21;
-    --text: #eef1f4;
-    --sub: #b0b8c1;
-    --muted: #7d8793;
-    --line: #2a3038;
-    --point: #6b9bff;
-    --point-soft: #1c2a45;
-    --good: #3ccf8e;
-    --bad: #ff6b6f;
-    --bar-muted: #3b434d;
-  }
-}
 
 /* ── base ── */
 *, *::before, *::after { box-sizing: border-box; }
@@ -343,3 +328,7 @@ code { font-size: .9em; padding: .1em .35em; border-radius: 4px; background: var
 .shots figcaption { margin-top: 8px; color: var(--sub); font-size: 13px; }
 @media (max-width: 720px) { .shots { gap: 8px; } }
 @media print { .shots { width: 70%; break-inside: avoid; } }
+
+/* 화면 전용, 인쇄 전용 */
+@media screen { .print-only { display: none !important; } }
+@media print { .screen-only, .row, .log > summary { display: none !important; } }

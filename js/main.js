@@ -37,3 +37,19 @@ if (PDF_TITLE[printParam]) {
   document.documentElement.dataset.print = printParam;
   document.title = PDF_TITLE[printParam];
 }
+
+// 접힌 프로젝트: 주소에 #p-xxx가 있으면 펼치고, 인쇄할 때는 모두 펼친다
+function openTarget() {
+  const box = location.hash.startsWith('#p-') && document.querySelector(`${location.hash} details:not(.log)`);
+  if (box) { box.open = true; box.closest('article').scrollIntoView(); }
+}
+window.addEventListener('hashchange', openTarget);
+openTarget();
+
+let closedBeforePrint = [];
+function openAll() {
+  closedBeforePrint = [...document.querySelectorAll('details:not([open])')];
+  closedBeforePrint.forEach((d) => { d.open = true; });
+}
+window.addEventListener('beforeprint', openAll);
+window.addEventListener('afterprint', () => { closedBeforePrint.forEach((d) => { d.open = false; }); });

@@ -8,7 +8,9 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/screen.css" media="screen">
   <script src="js/main.js" defer></script>
+  <script src="js/demo.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">본문 바로가기</a>
@@ -39,7 +41,8 @@
   <main id="main">
     <!-- ── Intro ── -->
     <section id="intro" class="hero">
-      <div class="wrap">
+      <div class="wrap hero__grid">
+       <div class="hero__text">
         <div class="hero__head">
           <img class="hero__photo" src="images/profile.jpg" alt="김지연 프로필 사진" width="120" height="152">
           <div>
@@ -66,19 +69,55 @@
           폐렴 모델이 폐가 아니라 사진의 검은 여백을 보고 있던 것도 그렇게 찾아냈습니다.
         </p>
 
-        <ul class="stats">
+        <div class="hero__cta screen-only">
+          <a class="btn_main" href="#p-paircare">만든 화면 직접 눌러보기</a>
+          <a class="btn_sub" href="https://pairncare.kro.kr" target="_blank" rel="noopener noreferrer">Pair n Care 서비스 열기</a>
+        </div>
+       </div>
+
+       <figure class="lens screen-only">
+        <div class="lens__frame">
+          <img src="images/pairncare/result.jpg" alt="Pair n Care 관리 지수 화면. 고혈압은 주의 단계, 건강 나이 50대 수준으로 보여준다" width="590" height="781">
+          <div class="lens__raw" aria-hidden="true"><pre>{
+  "disease": <b>"HYPERTENSION"</b>,
+  "method": <b>"MODEL"</b>,
+  "score": <b>0.4182</b>,
+  "level": <b>"CAUTION"</b>,
+  "health_age": <b>53</b>
+},
+{
+  "disease": <b>"DIABETES"</b>,
+  "method": <b>"MODEL"</b>,
+  "score": <b>0.1127</b>,
+  "level": <b>"LOW"</b>,
+  "health_age": <b>null</b>
+}</pre></div>
+          <span class="lens__bar" aria-hidden="true"></span>
+          <input class="lens__range" type="range" min="0" max="100" value="44" aria-label="AI 결과와 실제 화면 비교. 왼쪽으로 옮기면 화면이 더 보입니다">
+        </div>
+        <figcaption><span>AI가 낸 결과</span><span class="lens__hint">손잡이를 끌어보세요</span><span>사람이 보는 화면</span></figcaption>
+        <p class="lens__note">왼쪽 값은 응답 모양을 보여주려고 만든 예시입니다.</p>
+       </figure>
+
+       <ul class="stats">
           <li><strong>12년</strong><span>웹 UI 개발,<br>퍼블리싱</span></li>
           <li><strong>3종</strong><span>카카오 신규 서비스<br>웹 퍼블리싱 전담</span></li>
-          <li><strong>2위, 4위</strong><span>의료 AI 해커톤<br>개인, 과정 내</span></li>
+          <li><strong>2위, 4위</strong><span>의료 AI 해커톤<br>팀 2위, 개인 4위</span></li>
           <li><strong>팀장 3회</strong><span>AI 교육 과정<br>팀 프로젝트</span></li>
         </ul>
 
-        <ul class="tags" aria-label="주요 기술">
+        <dl class="skills screen-only">
+          <div><dt>12년 실무</dt><dd>HTML5, CSS3, Sass, JavaScript, 반응형 웹, 웹 접근성</dd></div>
+          <div><dt>프로젝트에서</dt><dd>React 19, TypeScript, React Router, Vite, Vitest, SSE, PWA, Web Push</dd></div>
+          <div><dt>화면 뒤에서</dt><dd>FastAPI, Redis, Docker, AWS EC2, Python, PyTorch</dd></div>
+        </dl>
+
+        <ul class="tags print-only" aria-label="주요 기술">
           <li>React 19</li><li>TypeScript</li><li>Vite</li><li>Vitest</li><li>SSE</li><li>PWA</li><li>HTML5, CSS3</li><li>JavaScript</li><li>Python</li>
           <li>FastAPI</li><li>SQLAlchemy</li><li>Docker</li><li>AWS EC2</li><li>PyTorch</li>
         </ul>
 
-        <dl class="facts">
+        <dl class="facts print-only">
           <div><dt>Focus</dt><dd>AI 결과를 사용자가 이해하고 믿을 수 있는 화면으로 옮기는 일</dd></div>
           <div><dt>Strength</dt><dd>12년 웹 실무에서 익힌 사용자 화면 감각,<br class="pc"> 팀장으로 PR 리뷰와 배포까지 이끈 경험, 모델의 지름길을 찾아내는 검증 습관</dd></div>
           <div><dt>Goal</dt><dd>사용자가 믿고 쓰는 AI 서비스를 만드는 프론트엔드 개발자</dd></div>
@@ -90,55 +129,11 @@
     <section id="projects" class="section">
       <div class="wrap">
         <h2 class="section__title">Projects</h2>
-        <ul class="featured">
-          <li>
-            <a href="#p-paircare">
-              <span class="featured__tag">팀장, 프론트 리드 | 6인</span>
-              <strong>AI 결과를 믿을 수 있게 보여주다</strong>
-              <span class="featured__name">Pair n Care 만성질환 챌린지</span>
-              <span class="featured__num">3초 조회 → SSE</span>
-              <span class="featured__desc">React 19, TypeScript로 실시간 결과 처리와 로그인 동기화</span>
-            </a>
-          </li>
-          <li>
-            <a href="#p-backoffice">
-              <span class="featured__tag">팀장 | 4인</span>
-              <strong>모델을 서비스에 붙이다</strong>
-              <span class="featured__name">폐렴 환자 관리 백오피스</span>
-              <span class="featured__num">4.8초 → 0.89초</span>
-              <span class="featured__desc">FastAPI 백엔드, AI 예측 서빙, AWS 배포</span>
-            </a>
-          </li>
-          <li>
-            <a href="#p-xray">
-              <span class="featured__tag">개인 해커톤 | 4위</span>
-              <strong>모델이 보던 지름길을 찾다</strong>
-              <span class="featured__name">흉부 X-ray 폐렴 분류</span>
-              <span class="featured__num">0.7804 → 0.9583</span>
-              <span class="featured__desc">백오피스에 실제로 서빙한 모델</span>
-            </a>
-          </li>
-        </ul>
-
-        <nav class="toc" aria-label="프로젝트 목록">
-          <ol>
-            <li><a href="#p-paircare">Pair n Care</a></li>
-            <li><a href="#p-backoffice">폐렴 환자 관리 백오피스</a></li>
-            <li><a href="#p-blog">네이버 블로그 자동화</a></li>
-            <li><a href="#p-oncova">ONCOVA 암 아형 분류</a></li>
-            <li><a href="#p-xray">흉부 X-ray 폐렴 분류</a></li>
-            <li><a href="#p-triage">재난현장 중증도 분류</a></li>
-            <li><a href="#p-infertility">난임 임신 성공 예측</a></li>
-            <li><a href="#p-credit">기술보증 대출 승인 예측</a></li>
-            <li><a href="#p-dur">DUR 금기 의약품 분석</a></li>
-          </ol>
-        </nav>
-
         <h3 class="group">Development</h3>
 
         <!-- 01 -->
-        <article id="p-paircare" class="project">
-          <p class="eyebrow">Project 01 | AI Web Service | AI 교육 과정 팀 프로젝트 | 팀장, 프론트엔드 리드 (6인)</p>
+        <article id="p-paircare" class="project project--main">
+          <p class="eyebrow">AI 교육 과정 팀 프로젝트 | 팀장, 프론트엔드 리드 (6인)</p>
           <h3 class="project__title">Pair n Care, AI 결과를 믿을 수 있게 보여주기</h3>
           <p class="project__summary">
             혈압, 혈당 경계 판정을 받은 사람이 짝꿍과 함께 생활습관을 바꾸는 웹앱.<br>
@@ -149,6 +144,53 @@
             <div><img src="images/pairncare/result.jpg" alt="관리 지수 화면, 고혈압 주의 단계와 건강 나이 50대 수준" loading="lazy"><figcaption>점수 대신 단계와 건강 나이</figcaption></div>
             <div><img src="images/pairncare/chat.jpg" alt="챗봇 화면, 나트륨 답 아래 식단 화면 가기 버튼과 이어서 물을 질문" loading="lazy"><figcaption>답 아래 근거 화면으로 이동</figcaption></div>
           </figure>
+          <div class="solved screen-only">
+            <h4 class="solved__title">React로 푼 문제 세 가지, 직접 눌러보세요</h4>
+
+            <section class="demo" id="demo-sse">
+              <div class="demo__text">
+                <h5>결과가 나왔는데도 기다리던 화면</h5>
+                <p>3초마다 서버에 다시 묻던 방식을, 완료되면 서버가 바로 알려주는 SSE로 바꿨습니다. 여러 화면이 연결 하나를 나눠 쓰고, 끊기면 새 티켓으로 다시 연결합니다.</p>
+              </div>
+              <div class="demo__play">
+                <div class="lane"><p>전, 3초마다 묻기</p><div class="lane__track" data-lane="poll"><i style="left:42.857%"></i><i style="left:85.714%"></i><span></span></div><output data-out="poll">대기 중</output></div>
+                <div class="lane lane--now"><p>후, 완료되면 받기</p><div class="lane__track" data-lane="sse"><span></span></div><output data-out="sse">대기 중</output></div>
+                <button type="button" class="btn_demo" data-run="sse">AI 추천 요청하기</button>
+                <p class="demo__note">AI가 4초 만에 답을 냈다고 가정한 재현입니다.</p>
+              </div>
+            </section>
+
+            <section class="demo" id="demo-tab">
+              <div class="demo__text">
+                <h5>탭마다 계정이 섞일 수 있던 로그인</h5>
+                <p>한 탭에서 계정이 바뀌면 다른 탭에 알려 옛 화면을 내립니다. 토큰을 갱신하는 사이 새로 로그인해도 옛 세션이 덮어쓰지 못하게 순번으로 확인합니다.</p>
+              </div>
+              <div class="demo__play">
+                <div class="tabs">
+                  <div class="tab" data-tab="1"><p class="tab__name">탭 1</p><p class="tab__user" aria-live="polite"></p></div>
+                  <div class="tab" data-tab="2"><p class="tab__name">탭 2</p><p class="tab__user"></p></div>
+                </div>
+                <button type="button" class="btn_demo" data-run="tab">탭 2에서 다른 계정으로 로그인</button>
+                <p class="demo__note">실제와 같은 BroadcastChannel로 두 탭이 신호를 주고받습니다.</p>
+              </div>
+            </section>
+
+            <section class="demo" id="demo-form">
+              <div class="demo__text">
+                <h5>어디가 틀렸는지 모르던 입력 오류</h5>
+                <p>오류를 칸마다 보여주고, 제출하면 첫 번째 오류 칸으로 바로 옮깁니다. 빈칸으로 두거나 틀리게 적고 눌러보세요.</p>
+              </div>
+              <form class="demo__play form" novalidate autocomplete="off">
+                <label>이름<input type="text" data-check="name" aria-describedby="e-name"></label><p class="err" id="e-name"></p>
+                <label>이메일<input type="email" data-check="email" aria-describedby="e-email"></label><p class="err" id="e-email"></p>
+                <label>태어난 해<input type="text" inputmode="numeric" maxlength="4" data-check="year" aria-describedby="e-year"></label><p class="err" id="e-year"></p>
+                <button class="btn_demo">가입하기</button>
+                <p class="demo__note" role="status">입력한 값은 저장하거나 보내지 않습니다.</p>
+              </form>
+            </section>
+          </div>
+
+          <details class="log"><summary>구현 기록 자세히 보기</summary>
           <ul class="points">
             <li>가입, 검진, 챌린지, 짝꿍, 챗봇 등 <strong>핵심 화면을 React 19, TypeScript로 구현</strong>했습니다</li>
             <li>AI 결과를 3초마다 묻던 방식을 바꿔 <strong>완료되면 바로 표시</strong>되게 했습니다. 여러 화면이 SSE 연결 하나를 공유하고, 끊기면 새 티켓으로 자동 재연결합니다</li>
@@ -160,6 +202,7 @@
             <li>LLM 추천에 <strong>입력 가드레일 5개, 출력 가드레일 3개</strong>를 두고, 근거가 없는 추천은 화면에 내보내지 않습니다. 위기와 응급 표현은 LLM을 거치지 않고 109, 119를 안내합니다</li>
             <li>Figma 와이어프레임을 직접 설계하고, PWA와 웹 푸시, 버튼 배포, AWS 운영까지 맡았습니다</li>
           </ul>
+          </details>
           <dl class="meta">
             <div><dt>Role</dt><dd>팀장, 프론트엔드 리드, 와이어프레임, SSE, AI 워커, 배포</dd></div>
             <div><dt>Period</dt><dd>2026.11 – 2026.12</dd></div>
@@ -169,8 +212,11 @@
         </article>
 
         <!-- 02 -->
-        <article id="p-backoffice" class="project">
-          <p class="eyebrow">Project 02 | Web Service | 팀장 (4인)</p>
+        <article id="p-backoffice" class="project project--row">
+          <details>
+          <summary class="row"><span class="row__title">폐렴 환자 관리 백오피스</span><span class="row__role">팀장, 4인</span><span class="row__num"><b>4.8초 → 0.89초</b>AI 예측 응답</span></summary>
+          <div class="row__body">
+          <p class="eyebrow">Web Service | 팀장 (4인)</p>
           <h3 class="project__title">폐렴 환자 관리 백오피스</h3>
           <p class="project__summary">
             흉부 X-ray 폐렴 판독 모델을 의료진용 백오피스에 붙인 웹 개발 PBL.<br>
@@ -197,11 +243,16 @@
             <div><dt>Stack</dt><dd>FastAPI, SQLAlchemy, Alembic, PyTorch, Docker, AWS EC2, nginx</dd></div>
             <div><dt>Code</dt><dd><a href="https://github.com/elin-115/Oz_codingSchool" target="_blank" rel="noopener noreferrer">github.com/elin-115/Oz_codingSchool</a></dd></div>
           </dl>
+          </div>
+          </details>
         </article>
 
         <!-- 03 -->
-        <article id="p-blog" class="project">
-          <p class="eyebrow">Project 03 | Web App | 개인 사이드</p>
+        <article id="p-blog" class="project project--row">
+          <details>
+          <summary class="row"><span class="row__title">네이버 블로그 자동화</span><span class="row__role">개인 사이드</span><span class="row__num"><b>7단계</b>글감부터 발행까지</span></summary>
+          <div class="row__body">
+          <p class="eyebrow">Web App | 개인 사이드</p>
           <h3 class="project__title">네이버 블로그 자동화 — 글감부터 발행까지</h3>
           <p class="project__summary">
             관심분야만 넣으면 글감 발굴, 초안 작성, 이미지 매칭, 발행까지 이어지는 로컬 웹앱.<br>
@@ -224,13 +275,18 @@
             <div><dt>Stack</dt><dd>Node.js, Express, Playwright, Claude CLI</dd></div>
             <div><dt>Code</dt><dd><a href="https://github.com/elin-115/portfolio/tree/main/projects/naver-blog-auto" target="_blank" rel="noopener noreferrer">projects/naver-blog-auto</a></dd></div>
           </dl>
+          </div>
+          </details>
         </article>
 
         <h3 class="group">AI, Data</h3>
 
         <!-- 04 -->
-        <article id="p-oncova" class="project">
-          <p class="eyebrow">Project 04 | Machine Learning | 데이콘 해커톤 | 팀장 (5인)</p>
+        <article id="p-oncova" class="project project--row">
+          <details>
+          <summary class="row"><span class="row__title">ONCOVA 암 아형 분류</span><span class="row__role">팀장, 5인</span><span class="row__num"><b>0.3097 → 0.4072</b>팀 점수(Macro F1)</span></summary>
+          <div class="row__body">
+          <p class="eyebrow">Machine Learning | 데이콘 해커톤 | 팀장 (5인)</p>
           <h3 class="project__title">ONCOVA, 유전자 변이로 암 아형 분류</h3>
           <p class="project__summary">환자별 유전자 변이로 암 아형을 분류하고, 결과를 일반인도 읽을 수 있는 데모 화면으로 만들었습니다.</p>
           <ul class="points">
@@ -243,11 +299,16 @@
             <div><dt>Period</dt><dd>2026.11</dd></div>
             <div><dt>Stack</dt><dd>pandas, scikit-learn, XGBoost, Gradio</dd></div>
           </dl>
+          </div>
+          </details>
         </article>
 
         <!-- 05 -->
-        <article id="p-xray" class="project">
-          <p class="eyebrow">Project 05 | Computer Vision | 해커톤 (개인) | 4위</p>
+        <article id="p-xray" class="project project--row">
+          <details>
+          <summary class="row"><span class="row__title">흉부 X-ray 폐렴 분류</span><span class="row__role">개인, 4위</span><span class="row__num"><b>0.7804 → 0.9583</b>정확도</span></summary>
+          <div class="row__body">
+          <p class="eyebrow">Computer Vision | 해커톤 (개인) | 4위</p>
           <h3 class="project__title">흉부 X-ray 폐렴 분류 — 모델은 무엇을 보고 있었나</h3>
           <p class="project__summary">
             검증 정확도는 98.75%인데 리더보드는 0.90.<br>
@@ -299,11 +360,16 @@
             <div><dt>Stack</dt><dd>PyTorch, TorchXRayVision, EfficientNet, DenseNet, ConvNeXt, Grad-CAM</dd></div>
             <div><dt>Code</dt><dd><a href="https://github.com/elin-115/portfolio/tree/main/projects/xray-pneumonia" target="_blank" rel="noopener noreferrer">projects/xray-pneumonia</a>, 최종 보고서 12쪽</dd></div>
           </dl>
+          </div>
+          </details>
         </article>
 
         <!-- 06 -->
-        <article id="p-triage" class="project">
-          <p class="eyebrow">Project 06 | Machine Learning | 팀 (5인)</p>
+        <article id="p-triage" class="project project--row">
+          <details>
+          <summary class="row"><span class="row__title">재난현장 중증도 분류</span><span class="row__role">팀, 5인</span><span class="row__num"><b>6.3% → 2.0%</b>과소분류율, 낮을수록 좋음</span></summary>
+          <div class="row__body">
+          <p class="eyebrow">Machine Learning | 팀 (5인)</p>
           <h3 class="project__title">재난현장 다수사상자 중증도 분류</h3>
           <p class="project__summary">
             사상자가 한꺼번에 나온 현장에서 누구를 먼저 후송할지 가리는 문제.<br>
@@ -329,13 +395,18 @@
             <div><dt>Stack</dt><dd>pandas, scikit-learn, XGBoost</dd></div>
             <div><dt>Code</dt><dd><a href="https://github.com/elin-115/portfolio/tree/main/projects/triage-soms" target="_blank" rel="noopener noreferrer">projects/triage-soms</a></dd></div>
           </dl>
+          </div>
+          </details>
         </article>
 
         <!-- 07 -->
-        <article id="p-infertility" class="project">
-          <p class="eyebrow">Project 07 | Tabular ML | 해커톤 (개인) | 2위</p>
+        <article id="p-infertility" class="project project--row">
+          <details>
+          <summary class="row"><span class="row__title">난임 임신 성공 예측</span><span class="row__role">팀 4인, 2위</span><span class="row__num"><b>0.740</b>AUC</span></summary>
+          <div class="row__body">
+          <p class="eyebrow">Tabular ML | 해커톤 | 팀 (4인) | 2위</p>
           <h3 class="project__title">난임 환자 임신 성공 예측</h3>
-          <p class="project__summary">시술 기록 25만 건으로 임신 성공 여부를 예측했습니다.</p>
+          <p class="project__summary">시술 기록 25만 건으로 임신 성공 여부를 예측했습니다. 4인 팀에서 팀원 한 명과 함께 분석과 모델링을 맡았습니다.</p>
           <ul class="points">
             <li>같은 빈칸이 "해당 없음"과 "미기록" 두 뜻으로 들어온다는 것을 시술 유형(IVF / DI)별 결측률로 확인하고 갈라서 처리했습니다</li>
             <li>8개 컬럼의 최댓값이 똑같이 51.0인 것을 보고 상한 캡핑을 찾아냈습니다</li>
@@ -347,11 +418,16 @@
             <div><dt>Stack</dt><dd>pandas, XGBoost, Optuna</dd></div>
             <div><dt>Code</dt><dd><a href="https://github.com/elin-115/portfolio/tree/main/projects/infertility-pregnancy" target="_blank" rel="noopener noreferrer">projects/infertility-pregnancy</a></dd></div>
           </dl>
+          </div>
+          </details>
         </article>
 
         <!-- 08 -->
-        <article id="p-credit" class="project">
-          <p class="eyebrow">Project 08 | Data Leakage | 개별 과제</p>
+        <article id="p-credit" class="project project--row">
+          <details>
+          <summary class="row"><span class="row__title">기술보증 대출 승인 예측</span><span class="row__role">개별 과제</span><span class="row__num"><b>데이터 누수 규명</b>정확도 98%의 정체</span></summary>
+          <div class="row__body">
+          <p class="eyebrow">Data Leakage | 개별 과제</p>
           <h3 class="project__title">기술보증 대출 승인 예측 — "예측할 수 없다"는 결론</h3>
           <ul class="points">
             <li>"대출금액이 0이면 거부"라는 규칙 하나가 정확도 97.97%였습니다.<br><strong>대출금액은 심사의 입력이 아니라 결과</strong>입니다</li>
@@ -366,11 +442,16 @@
           <dl class="meta">
             <div><dt>Code</dt><dd><a href="https://github.com/elin-115/portfolio/tree/main/projects/tech-credit" target="_blank" rel="noopener noreferrer">projects/tech-credit</a></dd></div>
           </dl>
+          </div>
+          </details>
         </article>
 
         <!-- 09 -->
-        <article id="p-dur" class="project">
-          <p class="eyebrow">Project 09 | NLP | 개별 과제</p>
+        <article id="p-dur" class="project project--row">
+          <details>
+          <summary class="row"><span class="row__title">DUR 금기 의약품 분석</span><span class="row__role">개별 과제</span><span class="row__num"><b>0.567 → 0.958</b>등급 분류, 텍스트 사용 전후</span></summary>
+          <div class="row__body">
+          <p class="eyebrow">NLP | 개별 과제</p>
           <h3 class="project__title">DUR 금기 의약품 분석</h3>
           <ul class="points">
             <li>정의서에 설명이 없던 <code>제품수</code>가 성분 조합별 행 수임을 확인하고, 87만 행을 성분 단위로 재구성했습니다</li>
@@ -381,6 +462,8 @@
             <div><dt>Stack</dt><dd>pandas, scikit-learn, gensim, Keras, konlpy</dd></div>
             <div><dt>Code</dt><dd><a href="https://github.com/elin-115/portfolio/tree/main/projects/dur-ddi" target="_blank" rel="noopener noreferrer">projects/dur-ddi</a></dd></div>
           </dl>
+          </div>
+          </details>
         </article>
 
         <aside class="more">
@@ -406,7 +489,7 @@
             <tr><td>2026.09</td><td>네이버 블로그 자동화</td><td>개인</td><td>Node.js, Playwright로 글감 수집부터 발행까지 7단계 웹앱, 사람 검토 단계</td></tr>
             <tr><td>2026.09 – 10</td><td>흉부 X-ray 폐렴 분류</td><td>개인 | 4위</td><td>검은 여백 지름길 학습 발견, 리더보드 0.7804 → 0.9583</td></tr>
             <tr><td>2026.09 – 10</td><td>재난현장 중증도 분류</td><td>5인 팀</td><td>누수 변수 17개 제거, 규칙 + XGBoost로 과소분류 6.3% → 2.0%</td></tr>
-            <tr><td>2026.08 – 09</td><td>난임 임신 성공 예측</td><td>개인 | 2위</td><td>결측 의미 구분, XGBoost + Optuna AUC 0.740</td></tr>
+            <tr><td>2026.08 – 09</td><td>난임 임신 성공 예측</td><td>4인 팀 | 2위</td><td>결측 의미 구분, XGBoost + Optuna AUC 0.740</td></tr>
             <tr><td>2026.09</td><td>기술보증 대출 승인 예측</td><td>개별 과제</td><td>정확도 97.97%가 데이터 누수임을 규명</td></tr>
             <tr><td>2026.09</td><td>DUR 금기 의약품 분석</td><td>개별 과제</td><td>87만 행 성분 단위 재구성, 텍스트 분류 0.958</td></tr>
           </tbody>
@@ -444,7 +527,7 @@
             <h3>(주)마켓디자이너스 <span>UX LAB 파트장</span></h3>
             <p>위매치다이사 반응형 통합, 신규 반응형 3종 마크업(위매치부동산, 튜터링 전담, 위매치인테리어)</p>
           </li>
-          <li>
+          <li class="is-main">
             <p class="timeline__date">2014.02 – 2017.06</p>
             <h3>(주)디케이테크인 <span>UI개발팀 팀원 | 다음, 카카오 서비스 담당</span></h3>
             <p>다음 뉴스, 연예, 스포츠 개편, 기사뷰와 댓글 개편 전담<br>카카오쇼핑하기, 카카오헤어샵, 카카오주문하기 신규 오픈(3종 퍼블리싱 전담)<br>카카오 모빌리티 업무 창구로 들어온 일을 팀에 배분</p>
@@ -519,8 +602,8 @@
         <div>
           <h2 class="section__title">Awards, Certificates</h2>
           <ul class="list">
-            <li><span>2026.10</span>흉부 X-ray 폐렴 분류 해커톤 4위 (OZ 7기 내부)</li>
-            <li><span>2026.09</span>난임 임신 성공 예측 해커톤 2위 (OZ 7기 내부)</li>
+            <li><span>2026.10</span>흉부 X-ray 폐렴 분류 해커톤 개인 4위 (OZ 7기 내부)</li>
+            <li><span>2026.09</span>난임 임신 성공 예측 해커톤 팀 2위 (4인, OZ 7기 내부)</li>
             <li><span>2010.02</span>파생상품투자상담사</li>
             <li><span>2009.09</span>증권투자상담사</li>
             <li><span>2009.03</span>증권펀드투자상담사</li>
