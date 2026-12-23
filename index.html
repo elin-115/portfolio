@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
   <link rel="stylesheet" href="css/style.css?v=1223">
-  <link rel="stylesheet" href="css/screen.css?v=1223" media="screen">
+  <link rel="stylesheet" href="css/screen.css?v=1223b" media="screen">
   <script src="js/main.js?v=1223" defer></script>
   <script src="js/demo.js?v=1223" defer></script>
 </head>
@@ -188,8 +188,20 @@
             </section>
           </div>
 
-          <details class="log"><summary>구현 기록 자세히 보기</summary>
-          <ul class="points">
+          <div class="made screen-only">
+            <h4 class="solved__title">그 밖에 만든 것</h4>
+            <ul class="made__list">
+              <li><span>결과지 인식</span><b>25칸 → 48칸</b><p>기울어진 사진의 글자를 바로 세워 읽음</p></li>
+              <li><span>AI 추천 응답</span><b>8.1초 → 4.5초</b><p>모델을 바꿔 비용도 약 1/29로 줄임</p></li>
+              <li><span>배포 전에 발견</span><b>버그 2개</b><p>테스트가 놓친 것을 실제 호출로 찾음</p></li>
+              <li><span>AI 추천</span><b>안전장치 8개</b><p>근거 없는 추천은 보여주지 않음</p></li>
+              <li><span>위기와 응급 표현</span><b>109, 119</b><p>AI를 거치지 않고 바로 안내</p></li>
+              <li><span>맡은 범위</span><b>기획부터 운영까지</b><p>와이어프레임, 앱 설치와 알림, AWS 배포</p></li>
+            </ul>
+            <p class="made__note">결과지는 8도 기울인 가상 결과지 6장 기준. 응답은 모델 교체 전후 각 230회 호출의 중앙값이고, 안전장치 적용 전에 쟀습니다.</p>
+          </div>
+
+          <ul class="points print-only">
             <li>가입, 검진, 챌린지, 짝꿍, 챗봇 등 <strong>핵심 화면을 React 19, TypeScript로 구현</strong>했습니다</li>
             <li>AI 결과를 3초마다 묻던 방식을 바꿔 <strong>완료되면 바로 표시</strong>되게 했습니다. 여러 화면이 SSE 연결 하나를 공유하고, 끊기면 새 티켓으로 자동 재연결합니다</li>
             <li>탭마다 계정이 섞일 수 있던 문제를 막아 <strong>새 로그인만 유지</strong>되게 했습니다. 토큰 갱신에 순번을 매기고, 로그인 변경을 다른 탭에 알립니다</li>
@@ -200,7 +212,6 @@
             <li>LLM 추천에 <strong>입력 가드레일 5개, 출력 가드레일 3개</strong>를 두고, 근거가 없는 추천은 화면에 내보내지 않습니다. 위기와 응급 표현은 LLM을 거치지 않고 109, 119를 안내합니다</li>
             <li>Figma 와이어프레임을 직접 설계하고, PWA와 웹 푸시, 버튼 배포, AWS 운영까지 맡았습니다</li>
           </ul>
-          </details>
           <dl class="meta">
             <div><dt>Role</dt><dd>팀장, 프론트엔드 리드, 와이어프레임, SSE, AI 워커, 배포</dd></div>
             <div><dt>Period</dt><dd>2026.11 – 2026.12</dd></div>
