@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
   <link rel="stylesheet" href="css/style.css?v=1223">
-  <link rel="stylesheet" href="css/screen.css?v=1223b" media="screen">
+  <link rel="stylesheet" href="css/screen.css?v=1223c" media="screen">
   <script src="js/main.js?v=1223" defer></script>
   <script src="js/demo.js?v=1223" defer></script>
 </head>
@@ -191,12 +191,12 @@
           <div class="made screen-only">
             <h4 class="solved__title">그 밖에 만든 것</h4>
             <ul class="made__list">
-              <li><span>결과지 인식</span><b>25칸 → 48칸</b><p>기울어진 사진의 글자를 바로 세워 읽음</p></li>
-              <li><span>AI 추천 응답</span><b>8.1초 → 4.5초</b><p>모델을 바꿔 비용도 약 1/29로 줄임</p></li>
-              <li><span>배포 전에 발견</span><b>버그 2개</b><p>테스트가 놓친 것을 실제 호출로 찾음</p></li>
-              <li><span>AI 추천</span><b>안전장치 8개</b><p>근거 없는 추천은 보여주지 않음</p></li>
-              <li><span>위기와 응급 표현</span><b>109, 119</b><p>AI를 거치지 않고 바로 안내</p></li>
-              <li><span>맡은 범위</span><b>기획부터 운영까지</b><p>와이어프레임, 앱 설치와 알림, AWS 배포</p></li>
+              <li><b>사진 한 장으로 검진 수치 입력</b><p>검진 결과지를 찍으면 혈압, 혈당 같은 수치가 자동으로 채워집니다. 사진이 기울면 절반 가까이 틀리던 것을, 읽어 낸 글자의 위치를 바로 세워 고쳤습니다.</p><span>48칸 중 25칸 → 48칸 모두 정확</span></li>
+              <li><b>AI 추천을 더 빠르고 싸게</b><p>오늘 할 생활습관을 추천하는 AI 모델 두 개를 각각 230번 불러 비교했습니다. 추천 품질이 같은 것을 확인한 뒤 빠르고 저렴한 쪽으로 바꿨습니다.</p><span>응답 8.1초 → 4.5초, 비용 약 1/29</span></li>
+              <li><b>테스트가 놓친 오류를 배포 전에 발견</b><p>코드 테스트는 통과했지만 실제 AI를 불러 보니 추천이 실패했습니다. 원인을 정리해 담당 팀원에게 전달했고, 고친 뒤 다시 확인했습니다.</p><span>운영 전에 버그 2개 발견</span></li>
+              <li><b>근거 없는 AI 추천은 차단</b><p>건강 서비스라 AI가 틀린 말을 하면 위험합니다. AI에 보내는 내용과 받은 답을 각각 검사해, 근거가 없는 추천은 화면에 보여주지 않습니다.</p><span>입력 검사 5개, 출력 검사 3개</span></li>
+              <li><b>위급한 말에는 바로 전화 안내</b><p>챗봇에 위기나 응급 상황을 뜻하는 말을 쓰면 AI의 답을 기다리지 않습니다. 정해 둔 안내와 도움받을 전화번호를 바로 보여줍니다.</p><span>자살예방 109, 응급 119</span></li>
+              <li><b>기획부터 배포와 운영까지</b><p>Figma로 화면 흐름을 먼저 설계했습니다. 휴대폰에 앱처럼 설치하고 알림을 받는 기능을 만들고, 실제 접속할 수 있게 서버에 올려 운영했습니다.</p><span>Figma, PWA, 웹 푸시, AWS</span></li>
             </ul>
             <p class="made__note">결과지는 8도 기울인 가상 결과지 6장 기준. 응답은 모델 교체 전후 각 230회 호출의 중앙값이고, 안전장치 적용 전에 쟀습니다.</p>
           </div>

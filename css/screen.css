@@ -90,10 +90,10 @@
 .chat .is-ask { border-color: transparent; background: #dbe2fa; }
 .made { margin-top: 56px; }
 .made__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0; padding: 0; list-style: none; }
-.made__list li { padding: 24px; border-radius: 16px; background: var(--point-soft); }
-.made__list span { color: var(--sub); font-size: 14px; font-weight: 600; }
-.made__list b { display: block; margin: 4px 0 8px; color: var(--navy); font-size: 24px; line-height: 1.3; letter-spacing: -.03em; }
-.made__list p { color: var(--sub); font-size: 15px; line-height: 1.5; }
+.made__list li { display: flex; flex-direction: column; padding: 24px; border-radius: 16px; background: var(--point-soft); }
+.made__list span { margin-top: auto; padding-top: 16px; color: var(--point); font-size: 15px; font-weight: 700; }
+.made__list b { display: block; margin: 0 0 10px; color: var(--navy); font-size: 19px; line-height: 1.35; letter-spacing: -.03em; }
+.made__list p { color: var(--sub); font-size: 15px; line-height: 1.6; }
 .made__note { margin-top: 12px; color: var(--muted); font-size: 13px; }
 
 /* 나머지 프로젝트 */
