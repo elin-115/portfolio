@@ -56,7 +56,7 @@
 .project--main > .project__title { font-size: 30px; letter-spacing: -.035em; }
 .project--main > .shots { gap: 20px; margin: 32px 0 56px; }
 .shots img { border-radius: 18px; }
-.shots figcaption { font-size: 15px; }
+.shots figcaption { font-size: 15px; text-align: center; }
 .solved__title { margin: 0 0 20px; font-size: 24px; letter-spacing: -.03em; }
 .demo { display: grid; grid-template-columns: 5fr 6fr; margin-bottom: 20px; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: #fff; }
 .demo__text { padding: 36px; background: var(--navy); color: #cfdaf5; }

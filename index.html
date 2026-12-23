@@ -7,9 +7,9 @@
   <meta name="description" content="12년의 웹 UI 경험에 AI 활용을 더한 프론트엔드 개발자. AI가 낸 결과를 사람이 믿고 쓰는 화면으로 만듭니다.">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
-  <link rel="stylesheet" href="css/style.css?v=1223">
-  <link rel="stylesheet" href="css/screen.css?v=1223c" media="screen">
-  <script src="js/main.js?v=1223" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=1223c">
+  <link rel="stylesheet" href="css/screen.css?v=1223d" media="screen">
+  <script src="js/main.js?v=1223b" defer></script>
   <script src="js/demo.js?v=1223" defer></script>
 </head>
 <body>
@@ -30,7 +30,7 @@
           <li><a href="#etc">Etc</a></li>
           <li><a href="#links">Links</a></li>
           <li class="gnb__pdf">
-            <button type="button" class="btn_pdf" data-print="resume"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>이력서 PDF</button>
+            <a class="btn_pdf" href="files/resume.pdf?v=1223" download="김지연_이력서.pdf"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>이력서 PDF</a>
             <button type="button" class="btn_pdf" data-print="portfolio"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>포트폴리오 PDF</button>
           </li>
         </ul>
@@ -102,12 +102,12 @@
        <ul class="stats">
           <li><strong>12년</strong><span>웹 UI 개발,<br>퍼블리싱</span></li>
           <li><strong>3종</strong><span>카카오 신규 서비스<br>웹 퍼블리싱 전담</span></li>
-          <li><strong>2위, 4위</strong><span>의료 AI 해커톤<br>팀 2위, 개인 4위</span></li>
+          <li><strong>2위, 4위</strong><span>과정 내 AI 해커톤<br>팀 2위, 개인 4위</span></li>
           <li><strong>팀장 3회</strong><span>AI 교육 과정<br>팀 프로젝트</span></li>
         </ul>
 
         <dl class="skills screen-only">
-          <div><dt>12년 실무</dt><dd>HTML5, CSS3, Sass, JavaScript, 반응형 웹, 웹 접근성</dd></div>
+          <div><dt>12년 실무</dt><dd>HTML5, CSS3, Sass, JavaScript, 반응형 웹, 웹 접근성, Vue 홈페이지 개편, React 코드에 화면 연결</dd></div>
           <div><dt>프로젝트에서</dt><dd>React 19, TypeScript, React Router, Vite, Vitest, SSE, PWA, Web Push</dd></div>
           <div><dt>화면 뒤에서</dt><dd>FastAPI, Redis, Docker, AWS EC2, Python, PyTorch</dd></div>
         </dl>
@@ -188,7 +188,13 @@
             </section>
           </div>
 
-          <div class="made screen-only">
+          <ul class="points print-only">
+            <li><strong>완료되면 바로 표시</strong>: AI 결과를 3초마다 묻던 방식을 SSE로 바꿨습니다. 여러 화면이 연결 하나를 나눠 쓰고, 끊기면 새 티켓으로 다시 연결합니다</li>
+            <li><strong>새 로그인만 유지</strong>: 탭마다 계정이 섞일 수 있던 문제를 막았습니다. 토큰 갱신에 순번을 매기고, 로그인 변경을 다른 탭에 알립니다</li>
+            <li><strong>다음 행동을 잇는 챗봇</strong>: 답 아래에 숫자의 근거를 볼 수 있는 화면 버튼과 이어서 물을 질문을 붙였습니다</li>
+          </ul>
+
+          <div class="made">
             <h4 class="solved__title">그 밖에 만든 것</h4>
             <ul class="made__list">
               <li><b>사진 한 장으로 검진 수치 입력</b><p>검진 결과지를 찍으면 혈압, 혈당 같은 수치가 자동으로 채워집니다. 사진이 기울면 절반 가까이 틀리던 것을, 읽어 낸 글자의 위치를 바로 세워 고쳤습니다.</p><span>48칸 중 25칸 → 48칸 모두 정확</span></li>
@@ -201,18 +207,15 @@
             <p class="made__note">결과지는 8도 기울인 가상 결과지 6장 기준. 응답은 모델 교체 전후 각 230회 호출의 중앙값이고, 안전장치 적용 전에 쟀습니다.</p>
           </div>
 
-          <ul class="points print-only">
-            <li>가입, 검진, 챌린지, 짝꿍, 챗봇 등 <strong>핵심 화면을 React 19, TypeScript로 구현</strong>했습니다</li>
-            <li>AI 결과를 3초마다 묻던 방식을 바꿔 <strong>완료되면 바로 표시</strong>되게 했습니다. 여러 화면이 SSE 연결 하나를 공유하고, 끊기면 새 티켓으로 자동 재연결합니다</li>
-            <li>탭마다 계정이 섞일 수 있던 문제를 막아 <strong>새 로그인만 유지</strong>되게 했습니다. 토큰 갱신에 순번을 매기고, 로그인 변경을 다른 탭에 알립니다</li>
-            <li>가입 오류를 항목별로 표시하고 <strong>첫 오류 칸으로 초점을 옮깁니다</strong>. 선택 항목은 방향키로도 고를 수 있습니다</li>
-            <li>결과지를 8도 기울여 찍으면 48칸 중 25칸만 맞던 것을, 읽어 낸 글자의 좌표를 바로 세워 <strong>48칸 모두 맞게</strong> 고쳤습니다 (가상 결과지 6장 실험)</li>
-            <li>실제 모델을 230회씩 부르는 벤치마크로 두 모델을 비교했습니다. 품질 지표가 같은 것을 확인하고 바꿔 <strong>응답 중앙값 8.1초 → 4.5초, 비용은 약 1/29</strong>이 됐습니다 (안전장치 적용 전 측정)</li>
-            <li>같은 벤치마크로, 단위 테스트는 통과했지만 모델 호출이 100% 실패하던 버그를 <strong>배포 전에</strong> 찾았습니다</li>
-            <li>LLM 추천에 <strong>입력 가드레일 5개, 출력 가드레일 3개</strong>를 두고, 근거가 없는 추천은 화면에 내보내지 않습니다. 위기와 응급 표현은 LLM을 거치지 않고 109, 119를 안내합니다</li>
-            <li>팀원이 만든 식단 화면에 <strong>사진 영역 고르기, 분석 중 스캔 효과, 스켈레톤</strong>을 더해 다듬었습니다</li>
-            <li>Figma 와이어프레임을 직접 설계하고, PWA와 웹 푸시, 버튼 배포, AWS 운영까지 맡았습니다</li>
-          </ul>
+          <div class="made">
+            <h4 class="solved__title">AI를 활용하는 방식</h4>
+            <ul class="made__list">
+              <li><b>방향은 직접</b><p>무엇을 만들지와 화면 흐름을 먼저 정하고 와이어프레임을 그립니다. 설정의 알림 버튼도 켜고 끄는 뜻이 바로 보이는 토글이 낫다고 판단해 바꿨습니다.</p><span>기획, Figma 와이어프레임</span></li>
+              <li><b>구현은 AI와 함께</b><p>정한 방향과 풀 방법을 AI 코딩 도구에 전달해 React와 TypeScript로 구현합니다. 주소에 토큰을 남기지 않는 30초 티켓처럼, 왜 그렇게 만드는지를 먼저 따집니다.</p><span>Claude Code, Codex</span></li>
+              <li><b>확인은 여러 번</b><p>나온 코드를 그대로 믿지 않고 테스트와 리뷰, 실제 화면으로 확인합니다. 팀원 리뷰 덕분에 계정이 바뀌는 순간 옛 요청이 새 계정으로 나갈 수 있던 경우를 막았습니다.</p><span>Vitest, 팀원 리뷰, CodeRabbit</span></li>
+            </ul>
+          </div>
+
           <dl class="meta">
             <div><dt>Role</dt><dd>팀장, 프론트엔드 리드 (6인 중 프론트엔드 2인), 와이어프레임, SSE, AI 워커, 배포</dd></div>
             <div><dt>Period</dt><dd>2026.11 – 2026.12</dd></div>
@@ -378,7 +381,7 @@
         <!-- 06 -->
         <article id="p-triage" class="project project--row">
           <details>
-          <summary class="row"><span class="row__title">재난현장 중증도 분류</span><span class="row__role">팀, 5인</span><span class="row__num"><b>6.3% → 2.0%</b>과소분류율, 낮을수록 좋음</span></summary>
+          <summary class="row"><span class="row__title">재난현장 중증도 분류</span><span class="row__role">팀, 5인</span><span class="row__num"><b>6.3% → 2.0%</b>위급도를 낮게 잘못 본 비율</span></summary>
           <div class="row__body">
           <p class="eyebrow">Machine Learning | 팀 (5인)</p>
           <h3 class="project__title">재난현장 다수사상자 중증도 분류</h3>
@@ -487,28 +490,6 @@
       </div>
     </section>
 
-    <!-- ── 프로젝트 요약: 이력서 PDF에만 출력 ── -->
-    <section id="summary" class="section print-resume-only" aria-label="프로젝트 요약">
-      <div class="wrap">
-        <h2 class="section__title">Projects</h2>
-        <table class="summary">
-          <thead><tr><th scope="col">기간</th><th scope="col">프로젝트</th><th scope="col">역할</th><th scope="col">한 일과 결과</th></tr></thead>
-          <tbody>
-            <tr><td>2026.11 – 12</td><td>Pair n Care 만성질환 챌린지</td><td>팀장 | 6인</td><td>React 19 프론트엔드 리드, 결과지 인식 25칸 → 48칸, 응답 8.1초 → 4.5초, LLM 가드레일 8개</td></tr>
-            <tr><td>2026.11</td><td>ONCOVA 암 아형 분류</td><td>팀장 | 5인</td><td>팀 점수(Macro F1) 0.3097 → 0.4072, 일반인용 데모 화면</td></tr>
-            <tr><td>2026.10 – 11</td><td>폐렴 환자 관리 백오피스</td><td>팀장 | 4인</td><td>FastAPI API 설계, AI 예측 서빙(4.8초 → 0.89초), Grad-CAM, Docker, AWS EC2 배포</td></tr>
-            <tr><td>2026.09</td><td>네이버 블로그 자동화</td><td>개인</td><td>Node.js, Playwright로 글감 수집부터 발행까지 7단계 웹앱, 사람 검토 단계</td></tr>
-            <tr><td>2026.09 – 10</td><td>흉부 X-ray 폐렴 분류</td><td>개인 | 4위</td><td>검은 여백 지름길 학습 발견, 리더보드 0.7804 → 0.9583</td></tr>
-            <tr><td>2026.09 – 10</td><td>재난현장 중증도 분류</td><td>5인 팀</td><td>누수 변수 17개 제거, 규칙 + XGBoost로 과소분류 6.3% → 2.0%</td></tr>
-            <tr><td>2026.08 – 09</td><td>난임 임신 성공 예측</td><td>4인 팀 | 2위</td><td>결측 의미 구분, XGBoost + Optuna AUC 0.740</td></tr>
-            <tr><td>2026.09</td><td>기술보증 대출 승인 예측</td><td>개별 과제</td><td>정확도 97.97%가 데이터 누수임을 규명</td></tr>
-            <tr><td>2026.09</td><td>DUR 금기 의약품 분석</td><td>개별 과제</td><td>87만 행 성분 단위 재구성, 텍스트 분류 0.958</td></tr>
-          </tbody>
-        </table>
-        <p class="summary__more">프로젝트 상세: github.com/elin-115/portfolio</p>
-      </div>
-    </section>
-
     <!-- ── Career ── -->
     <section id="career" class="section section--alt">
       <div class="wrap">
@@ -521,7 +502,7 @@
           <li>
             <p class="timeline__date">2023.03 – 2025.12</p>
             <h3>(주)인정보 <span>개발본부 수석연구원 | 팀 내 유일 퍼블리셔</span></h3>
-            <p>홈페이지 유지보수, 개편, 보안 솔루션 PrivacyFinder, Qator, IJB Gather, Watson, 화상회의, 자율 문서 정리 6종 마크업</p>
+            <p>홈페이지 유지보수, 개편, 보안 솔루션 PrivacyFinder, Qator, IJB Gather, Watson, 화상회의, 자율 문서 정리 6종 화면 구현</p>
           </li>
           <li>
             <p class="timeline__date">2021.08 – 2023.01</p>
@@ -541,7 +522,7 @@
           <li class="is-main">
             <p class="timeline__date">2014.02 – 2017.06</p>
             <h3>(주)디케이테크인 <span>UI개발팀 팀원 | 다음, 카카오 서비스 담당</span></h3>
-            <p>다음 뉴스, 연예, 스포츠 개편, 기사뷰와 댓글 개편 전담<br>카카오쇼핑하기, 카카오헤어샵, 카카오주문하기 신규 오픈(3종 퍼블리싱 전담)<br>카카오 모빌리티 업무 창구로 들어온 일을 팀에 배분</p>
+            <p>다음 뉴스, 연예, 스포츠 개편, 기사뷰와 댓글 개편 전담, 아시안게임, 올림픽 페이지<br>카카오쇼핑하기, 카카오헤어샵, 카카오주문하기 신규 오픈(3종 퍼블리싱 전담)<br>카카오헤어샵은 새 화면을 마크업해 이미 구현된 React 코드에 연결<br>카카오 모빌리티 업무 창구로 들어온 일을 팀에 배분</p>
           </li>
           <li>
             <p class="timeline__date">2013.12 – 2020.07</p>

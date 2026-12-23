@@ -48,7 +48,7 @@ code { font-size: .9em; padding: .1em .35em; border-radius: 4px; background: var
 .topbar__inner { display: flex; align-items: center; justify-content: space-between; height: 56px; }
 .logo { font-weight: 800; letter-spacing: -.01em; color: var(--text); }
 .gnb ul { display: flex; gap: 4px; }
-.gnb a { display: block; padding: 6px 10px; border-radius: 8px; color: var(--sub); font-size: 15px; }
+.gnb a:not(.btn_pdf) { display: block; padding: 6px 10px; border-radius: 8px; color: var(--sub); font-size: 15px; }
 .gnb { margin-left: auto; }
 .btn_pdf {
   display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px;
@@ -62,19 +62,11 @@ code { font-size: .9em; padding: .1em .35em; border-radius: 4px; background: var
 .btn_menu { display: none; }
 .gnb__pdf { display: flex; gap: 6px; margin-left: 6px; }
 .gnb__pdf .btn_pdf { margin-left: 0; }
-.print-resume-only { display: none; }
 .info_list { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; font-size: 15px; }
 .info_list a { display: inline-flex; align-items: center; gap: 7px; color: var(--sub); }
 .info_list a:hover { color: var(--point); text-decoration: none; }
 .info_list i { width: 16px; color: var(--point); text-align: center; }
-.summary { width: 100%; border-collapse: collapse; font-size: 9pt; }
-.summary th, .summary td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-.summary th { border-bottom: 2px solid var(--text); font-weight: 700; }
-.summary td:first-child { white-space: nowrap; color: var(--muted); }
-.summary td:nth-child(2) { font-weight: 700; white-space: nowrap; }
-.summary td:nth-child(3) { white-space: nowrap; color: var(--sub); }
-.summary__more { margin-top: 8px; color: var(--muted); font-size: 8.5pt; }
-.gnb a:hover { background: var(--bg-alt); color: var(--text); text-decoration: none; }
+.gnb a:not(.btn_pdf):hover { background: var(--bg-alt); color: var(--text); text-decoration: none; }
 
 /* ── common ── */
 .eyebrow { color: var(--point); font-size: 14px; font-weight: 700; letter-spacing: .02em; }
@@ -225,7 +217,7 @@ code { font-size: .9em; padding: .1em .35em; border-radius: 4px; background: var
   .gnb { position: fixed; top: 57px; right: 0; bottom: 0; width: min(78vw, 280px); padding: 16px; background: var(--bg); border-left: 1px solid var(--line); transform: translateX(100%); visibility: hidden; transition: transform .25s, visibility .25s; }
   .gnb.is-open { transform: none; visibility: visible; box-shadow: -12px 0 32px rgba(0, 0, 0, .12); }
   .gnb ul { flex-direction: column; gap: 2px; }
-  .gnb a { padding: 12px 14px; font-size: 16px; }
+  .gnb a:not(.btn_pdf) { padding: 12px 14px; font-size: 16px; }
   .gnb__pdf { flex-direction: column; margin: 12px 0 0; }
   .btn_pdf { justify-content: center; width: 100%; height: 44px; }
   .info_list { flex-direction: column; font-size: 14px; }
@@ -250,7 +242,7 @@ code { font-size: .9em; padding: .1em .35em; border-radius: 4px; background: var
 /* ── print (PDF 내려받기) ── */
 @page { size: A4; margin: 12mm 13mm; }
 @media print {
-  :root { --bg: #fff; --bg-alt: #f4f6f8; --text: #191f28; --sub: #4e5968; --muted: #8b95a1; --line: #e5e8eb; --point: #2f6fed; --point-soft: #e8f0fe; --good: #12a86a; --bad: #e5484d; --bar-muted: #c4ccd6; --radius: 10px; }
+  :root { --bg: #fff; --navy: #011f4e; --bg-alt: #edf2fc; --text: #16182b; --sub: #4c5270; --muted: #6d7391; --line: #dfe4f0; --point: #2b55c4; --point-soft: #edf2fc; --good: #12a86a; --bad: #e5484d; --bar-muted: #c4ccd6; --radius: 10px; }
   html { scroll-behavior: auto; }
   body { font-size: 9.5pt; line-height: 1.6; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   /* 화면에서만 쓰는 것: 메뉴, 목차, 대표 카드(아래 상세와 중복), 사진 팝업 */
@@ -304,18 +296,13 @@ code { font-size: .9em; padding: .1em .35em; border-radius: 4px; background: var
   .links { gap: 8px; }
   .links a { padding: 10px 14px; }
 
-  /* 이력서 PDF: 프로젝트 상세 대신 요약 표 / 포트폴리오 PDF: 경력·학력은 빼고 프로젝트 상세 */
-  html[data-print="resume"] .print-resume-only { display: block; }
-  html[data-print="resume"] .facts,
-  html[data-print="resume"] #projects { display: none; }
-  html[data-print="resume"] #career { break-before: page; }
+  /* 포트폴리오 PDF: 경력, 학력은 빼고 프로젝트 상세 (이력서는 files/resume.pdf) */
   html[data-print="portfolio"] .facts,
   html[data-print="portfolio"] #career,
   html[data-print="portfolio"] #about,
   html[data-print="portfolio"] #etc,
   html[data-print="portfolio"] #links { display: none; }
   .info_list { gap: 2px 14px; margin-top: 6px; font-size: 9pt; }
-  .summary tr { break-inside: avoid; }
 
   /* 영역이 페이지 경계에서 잘리지 않게 */
   .chart, .diagram, .compare, .flow, .meta, .more, .points li, .project__summary, .stats, .facts, .timeline li, .list li, .links, .grid2 > div, .about p { break-inside: avoid; }
@@ -332,3 +319,23 @@ code { font-size: .9em; padding: .1em .35em; border-radius: 4px; background: var
 /* 화면 전용, 인쇄 전용 */
 @media screen { .print-only { display: none !important; } }
 @media print { .screen-only, .row, .log > summary { display: none !important; } }
+
+/* 포트폴리오 PDF: 화면(screen.css)과 같은 카드 모양 */
+@media print {
+  .hero__name, .section__title, .project__title, .stats strong, .solved__title { color: var(--navy); }
+  .hero { padding-top: 2mm; }
+  .points li { margin-bottom: 5px; line-height: 1.7; }
+  .points strong { font-weight: 600; }
+  .project--main > .shots { width: 78%; margin: 14px auto 16px; }
+  .shots figcaption { font-size: 8.5pt; text-align: center; }
+  .made { margin-top: 18px; }
+  .solved__title { margin: 0 0 8px; font-size: 12pt; font-weight: 700; break-after: avoid; }
+  .made__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .made__list li { display: flex; flex-direction: column; padding: 11px 13px; border-radius: 10px; background: var(--point-soft); break-inside: avoid; }
+  .made__list b { margin-bottom: 4px; color: var(--navy); font-size: 10pt; line-height: 1.4; }
+  .made__list p { color: var(--sub); font-size: 8.5pt; line-height: 1.6; }
+  .made__list span { margin-top: auto; padding-top: 6px; color: var(--point); font-size: 8.5pt; font-weight: 600; }
+  .made__note { margin-top: 6px; color: var(--muted); font-size: 7.5pt; }
+  .meta { font-size: 9pt; }
+  .meta div { grid-template-columns: 60px 1fr; }
+}

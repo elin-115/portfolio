@@ -14,8 +14,8 @@ gnb.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false)
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
 // PDF 내려받기 = 인쇄 창 (print 스타일시트로 A4에 맞춤)
-// resume: 소개 + 프로젝트 요약 + 경력·학력·자격증, portfolio: 소개 + 프로젝트 상세
-const PDF_TITLE = { resume: '김지연_이력서', portfolio: '김지연_포트폴리오' };
+// portfolio: 소개 + 프로젝트 상세. 이력서는 files/resume.pdf를 바로 받는다
+const PDF_TITLE = { portfolio: '김지연_포트폴리오' };
 const pageTitle = document.title;
 
 document.querySelectorAll('[data-print]').forEach((btn) => {
@@ -31,7 +31,7 @@ window.addEventListener('afterprint', () => {
   document.title = pageTitle;
 });
 
-// ?print=resume / ?print=portfolio 로 열면 해당 PDF 구성으로 미리 맞춰 둔다 (링크로 바로 공유할 때)
+// ?print=portfolio 로 열면 해당 PDF 구성으로 미리 맞춰 둔다 (링크로 바로 공유할 때)
 const printParam = new URLSearchParams(location.search).get('print');
 if (PDF_TITLE[printParam]) {
   document.documentElement.dataset.print = printParam;
