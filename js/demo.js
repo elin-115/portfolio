@@ -60,24 +60,42 @@ tabBtn.addEventListener('click', () => {
 });
 resetTabs();
 
-// 데모 3: 칸마다 오류를 보여주고 첫 오류 칸으로 초점 이동
-const CHECK = {
-  name: (v) => (v ? '' : '이름을 입력해 주세요.'),
-  email: (v) => (/^\S+@\S+\.\S+$/.test(v) ? '' : '이메일 형식으로 입력해 주세요.'),
-  year: (v) => (/^(19|20)\d{2}$/.test(v) && +v <= new Date().getFullYear() ? '' : '태어난 해를 네 자리로 입력해 주세요.'),
+// 데모 3: 답 아래에 근거 화면 버튼과 이어서 물을 질문을 붙인다. 답은 예시이고 문구와 모양은 실제 챗봇과 같다
+const NEXT_QUESTION = '오늘의 한 가지랑 그 이유 알려 줘';
+const ANSWERS = {
+  '나 오늘 너무 짜게 먹었나?': { text: '12월 23일 기록한 2끼 기준으로 나트륨은 1,820mg이에요. 하루 기준치의 91%예요.', source: '식단 화면 가기', next: NEXT_QUESTION },
+  [NEXT_QUESTION]: { text: "오늘의 한 가지는 '점심 먹고 10분 걷기'예요. 식후 가볍게 걸으면 혈당 관리에 도움이 된다고 질병관리청 안내에 있어요.", source: '홈 카드에서 보기' },
 };
-const form = document.querySelector('#demo-form form');
-const status = form.querySelector('[role="status"]');
-const validate = (input) => {
-  const msg = CHECK[input.dataset.check](input.value.trim());
-  input.setAttribute('aria-invalid', String(Boolean(msg)));
-  document.getElementById(input.getAttribute('aria-describedby')).textContent = msg;
-  return !msg;
+const chatBox = document.getElementById('demo-chat');
+const chat = chatBox.querySelector('.chat'), chatBtn = chatBox.querySelector('[data-run]'), chatNote = chatBox.querySelector('.demo__note');
+const [firstQuestion, chatNoteText] = [chatBtn.textContent, chatNote.textContent];
+const add = (tag, text, cls = '') => {
+  const el = document.createElement(tag);
+  if (tag === 'button') el.type = 'button';
+  el.textContent = text;
+  el.className = cls;
+  chat.append(el);
+  return el;
 };
-form.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const bad = [...form.querySelectorAll('input')].filter((i) => !validate(i));
-  if (bad[0]) bad[0].focus();
-  status.textContent = bad.length ? `${bad.length}칸을 고쳐 주세요. 첫 번째 칸으로 옮겼어요.` : '모두 맞게 입력했어요. 값은 저장하거나 보내지 않았습니다.';
+const ask = (question) => {
+  const { text, source, next } = ANSWERS[question];
+  chat.querySelectorAll('button').forEach((b) => b.remove());
+  add('p', question, 'is-me');
+  const wait = add('p', '질문을 확인하고 있어요', 'is-wait');
+  chatBtn.disabled = true;
+  setTimeout(() => { wait.textContent = '필요한 정보를 찾고 있어요'; }, 900);
+  setTimeout(() => {
+    wait.remove();
+    add('p', text);
+    add('button', source).addEventListener('click', () => { chatNote.textContent = `실제 서비스에서는 "${source}"를 누르면 그 화면으로 이동합니다.`; });
+    if (next) add('button', next, 'is-ask').addEventListener('click', () => ask(next));
+    chatBtn.disabled = false;
+    chatBtn.textContent = '처음으로 되돌리기';
+  }, 1900);
+};
+chatBtn.addEventListener('click', () => {
+  if (!chat.children.length) return ask(firstQuestion);
+  chat.replaceChildren();
+  chatBtn.textContent = firstQuestion;
+  chatNote.textContent = chatNoteText;
 });
-form.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') === 'true') validate(e.target); });

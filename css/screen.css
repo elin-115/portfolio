@@ -82,12 +82,13 @@
 .tab__user { display: grid; place-items: center; min-height: 104px; padding: 12px; font-size: 15px; font-weight: 600; text-align: center; line-height: 1.5; white-space: pre-line; }
 .tab.is-out { border-color: var(--point); }
 .tab.is-out .tab__user { color: var(--point); }
-.form label { display: grid; grid-template-columns: 84px 1fr; align-items: center; font-size: 15px; font-weight: 600; }
-.form input { width: 100%; height: 44px; padding: 0 12px; border: 1.5px solid #b9c1d8; border-radius: 8px; background: #fff; color: var(--text); font: inherit; font-size: 16px; }
-.form input[aria-invalid="true"] { border-color: #c4283a; }
-.err { min-height: 24px; padding-left: 84px; color: #c4283a; font-size: 14px; }
-.form .btn_demo { margin: 4px 0 0 84px; }
-.form .demo__note { padding-left: 84px; }
+.chat { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.chat:empty { display: none; }
+.chat p { max-width: 88%; padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: var(--point-soft); font-size: 15px; line-height: 1.5; }
+.chat .is-me { align-self: flex-end; border-radius: 16px 16px 4px 16px; background: var(--point); color: #fff; }
+.chat .is-wait { color: var(--muted); }
+.chat button { padding: 8px 14px; border: 1.5px solid var(--point); border-radius: 999px; background: #fff; color: var(--point); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.chat .is-ask { border-color: transparent; background: #dbe2fa; }
 .log { margin-top: 28px; }
 .log > summary { display: inline-block; cursor: pointer; color: var(--point); font-weight: 700; }
 .log .points { margin-top: 16px; max-width: 52em; }
