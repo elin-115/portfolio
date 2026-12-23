@@ -50,7 +50,6 @@
 /* 대표 프로젝트 */
 .section { padding: 96px 0; }
 .section__title { font-size: 40px; letter-spacing: -.035em; }
-#projects { background: var(--bg-alt); }
 .group { display: none; }
 .project--main { padding: 0 0 40px; border: 0; }
 .project--main > .eyebrow { color: var(--sub); font-weight: 500; font-size: 15px; letter-spacing: 0; }
@@ -59,7 +58,7 @@
 .shots img { border-radius: 18px; }
 .shots figcaption { font-size: 15px; }
 .solved__title { margin: 0 0 20px; font-size: 24px; letter-spacing: -.03em; }
-.demo { display: grid; grid-template-columns: 5fr 6fr; margin-bottom: 20px; border-radius: 18px; overflow: hidden; background: #fff; }
+.demo { display: grid; grid-template-columns: 5fr 6fr; margin-bottom: 20px; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: #fff; }
 .demo__text { padding: 36px; background: var(--navy); color: #cfdaf5; }
 .demo__text h5 { margin: 0 0 12px; color: #fff; font-size: 21px; line-height: 1.4; letter-spacing: -.025em; }
 .demo__text p { font-size: 16px; }
@@ -107,7 +106,6 @@ details[open] > .row::after { margin-top: 5px; transform: rotate(-135deg); }
 .row__num b { display: block; color: var(--navy); font-size: 21px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .row__body { max-width: 820px; padding: 4px 0 40px; }
 .row__body > .eyebrow, .row__body > .project__title { display: none; }
-.chart, .diagram, .compare__item, .flow li { background: #fff; }
 .more { padding: 0; background: none; }
 
 /* 경력, 소개, 학력: 제목은 왼쪽, 내용은 오른쪽 */
