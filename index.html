@@ -194,8 +194,8 @@
               <li><b>사진 한 장으로 검진 수치 입력</b><p>검진 결과지를 찍으면 혈압, 혈당 같은 수치가 자동으로 채워집니다. 사진이 기울면 절반 가까이 틀리던 것을, 읽어 낸 글자의 위치를 바로 세워 고쳤습니다.</p><span>48칸 중 25칸 → 48칸 모두 정확</span></li>
               <li><b>AI 추천을 더 빠르고 싸게</b><p>오늘 할 생활습관을 추천하는 AI 모델 두 개를 각각 230번 불러 비교했습니다. 추천 품질이 같은 것을 확인한 뒤 빠르고 저렴한 쪽으로 바꿨습니다.</p><span>응답 8.1초 → 4.5초, 비용 약 1/29</span></li>
               <li><b>테스트가 놓친 오류를 배포 전에 발견</b><p>코드 테스트는 통과했지만 실제 AI를 불러 보니 추천이 실패했습니다. 원인을 정리해 담당 팀원에게 전달했고, 고친 뒤 다시 확인했습니다.</p><span>운영 전에 버그 2개 발견</span></li>
-              <li><b>근거 없는 AI 추천은 차단</b><p>건강 서비스라 AI가 틀린 말을 하면 위험합니다. AI에 보내는 내용과 받은 답을 각각 검사해, 근거가 없는 추천은 화면에 보여주지 않습니다.</p><span>입력 검사 5개, 출력 검사 3개</span></li>
-              <li><b>위급한 말에는 바로 전화 안내</b><p>챗봇에 위기나 응급 상황을 뜻하는 말을 쓰면 AI의 답을 기다리지 않습니다. 정해 둔 안내와 도움받을 전화번호를 바로 보여줍니다.</p><span>자살예방 109, 응급 119</span></li>
+              <li><b>틀리면 위험한 AI 답은 차단</b><p>AI에 보내는 내용과 받은 답을 각각 검사해, 근거가 없는 추천은 보여주지 않습니다. 위기나 응급을 뜻하는 말에는 AI의 답을 기다리지 않고 도움받을 전화번호를 바로 안내합니다.</p><span>검사 8개, 자살예방 109, 응급 119</span></li>
+              <li><b>식단 사진을 고르고 기다리기 쉽게</b><p>팀원이 만든 식단 화면을 이어서 다듬었습니다. 사진에서 기록할 음식 부분만 고를 수 있고, 분석하는 동안 스캔선과 빈 카드를 보여줘 멈춘 것처럼 보이지 않습니다.</p><span>영역 고르기, 스캔 효과, 스켈레톤</span></li>
               <li><b>기획부터 배포와 운영까지</b><p>Figma로 화면 흐름을 먼저 설계했습니다. 휴대폰에 앱처럼 설치하고 알림을 받는 기능을 만들고, 실제 접속할 수 있게 서버에 올려 운영했습니다.</p><span>Figma, PWA, 웹 푸시, AWS</span></li>
             </ul>
             <p class="made__note">결과지는 8도 기울인 가상 결과지 6장 기준. 응답은 모델 교체 전후 각 230회 호출의 중앙값이고, 안전장치 적용 전에 쟀습니다.</p>
@@ -210,13 +210,15 @@
             <li>실제 모델을 230회씩 부르는 벤치마크로 두 모델을 비교했습니다. 품질 지표가 같은 것을 확인하고 바꿔 <strong>응답 중앙값 8.1초 → 4.5초, 비용은 약 1/29</strong>이 됐습니다 (안전장치 적용 전 측정)</li>
             <li>같은 벤치마크로, 단위 테스트는 통과했지만 모델 호출이 100% 실패하던 버그를 <strong>배포 전에</strong> 찾았습니다</li>
             <li>LLM 추천에 <strong>입력 가드레일 5개, 출력 가드레일 3개</strong>를 두고, 근거가 없는 추천은 화면에 내보내지 않습니다. 위기와 응급 표현은 LLM을 거치지 않고 109, 119를 안내합니다</li>
+            <li>팀원이 만든 식단 화면에 <strong>사진 영역 고르기, 분석 중 스캔 효과, 스켈레톤</strong>을 더해 다듬었습니다</li>
             <li>Figma 와이어프레임을 직접 설계하고, PWA와 웹 푸시, 버튼 배포, AWS 운영까지 맡았습니다</li>
           </ul>
           <dl class="meta">
-            <div><dt>Role</dt><dd>팀장, 프론트엔드 리드, 와이어프레임, SSE, AI 워커, 배포</dd></div>
+            <div><dt>Role</dt><dd>팀장, 프론트엔드 리드 (6인 중 프론트엔드 2인), 와이어프레임, SSE, AI 워커, 배포</dd></div>
             <div><dt>Period</dt><dd>2026.11 – 2026.12</dd></div>
             <div><dt>Stack</dt><dd>React 19, TypeScript, Vite, FastAPI, Redis Stream, Claude API, Docker, AWS EC2</dd></div>
             <div><dt>Service</dt><dd><a href="https://pairncare.kro.kr" target="_blank" rel="noopener noreferrer">pairncare.kro.kr</a></dd></div>
+            <div><dt>Code</dt><dd><a href="https://github.com/AI-HealthCare-07/pair2care" target="_blank" rel="noopener noreferrer">github.com/AI-HealthCare-07/pair2care</a></dd></div>
           </dl>
         </article>
 
@@ -232,7 +234,7 @@
             팀장으로 일정, 분담, PR 리뷰를 맡고, 모델 서빙과 AWS 배포를 직접 했습니다.
           </p>
           <ul class="points">
-            <li>사용자, 환자, 진료기록, AI 예측 API를 단계별로 나누고, <strong>뼈대는 팀장이 만들고 나머지는 팀원 몫</strong>으로 분담해 모두의 기여가 남게 했습니다</li>
+            <li>사용자, 환자, 진료기록, AI 예측 API를 단계별로 나누고, 공통 뼈대를 먼저 만든 뒤 <strong>팀원마다 기능을 나눠 맡아</strong> 모두의 기여가 남게 했습니다</li>
             <li>main, develop에 PR 필수 규칙을 걸고 모든 PR을 리뷰한 뒤 머지했습니다. 리뷰 때 PR을 받아 실제 요청을 보내 보는 방식으로 프론트와 어긋난 필드를 미리 찾았습니다</li>
             <li>응답 3초 제한 때문에 <strong>모델 15개(4.8초) 대신 3개(0.89초)</strong>로 서빙 구성을 줄였습니다. 최종 제출과 다른 판정은 624장 중 3장이었습니다</li>
             <li>판독 근거를 보여 주는 Grad-CAM 히트맵을 0.15초 안에 만들어 결과와 함께 제공했습니다</li>
@@ -513,7 +515,7 @@
         <h2 class="section__title">Career</h2>
         <p class="section__lead">
           디케이테크인에서 다음, 카카오 서비스를 맡아 웹표준 마크업을 기초부터 익혔고, B2B, B2C 서비스를 두루 거쳤습니다.<br>
-          팀원, 컨택 시니어, 모회사 파견, UI 파트장, 그리고 <strong>개발팀 내 유일 퍼블리셔</strong>로 여러 서비스를 동시에 맡았습니다.
+          팀원, 컨택 시니어, 모회사 파견, UX LAB 파트장, 그리고 <strong>개발팀 내 유일 퍼블리셔</strong>로 여러 서비스를 동시에 맡았습니다.
         </p>
         <ol class="timeline">
           <li>
@@ -534,7 +536,7 @@
           <li>
             <p class="timeline__date">2018.06 – 2020.04</p>
             <h3>(주)마켓디자이너스 <span>UX LAB 파트장</span></h3>
-            <p>위매치다이사 반응형 통합, 신규 반응형 3종 마크업(위매치부동산, 튜터링 전담, 위매치인테리어)</p>
+            <p>퍼블리싱팀 3명을 이끌며 홈페이지를 Vue로 개편<br>위매치다이사 반응형 통합, 신규 반응형 3종 마크업(위매치부동산, 튜터링 전담, 위매치인테리어)</p>
           </li>
           <li class="is-main">
             <p class="timeline__date">2014.02 – 2017.06</p>
@@ -552,7 +554,7 @@
           </li>
         </ol>
         <ul class="tags tags--small" aria-label="웹 기술">
-          <li>HTML5</li><li>CSS3</li><li>SASS</li><li>jQuery</li><li>React</li><li>PHP</li>
+          <li>HTML5</li><li>CSS3</li><li>SASS</li><li>jQuery</li><li>React</li><li>Vue</li><li>PHP</li>
           <li>Git, GitHub</li><li>Figma</li><li>Zeplin</li><li>Sketch</li><li>Photoshop</li>
         </ul>
       </div>
@@ -564,15 +566,15 @@
         <h2 class="section__title">About</h2>
         <div class="about">
           <p>
-            증권사에서 고객 상담과 금융상품 업무를 하다 2014년 웹 퍼블리셔로 전직했습니다.<br class="pc">
+            증권사에서 고객 상담과 금융상품 업무를 하다 2013년 12월 웹 퍼블리셔로 전직했습니다.<br class="pc">
             디케이테크인에서 다음, 카카오 서비스를 맡아 웹표준 마크업을 탄탄하게 익히며 성장했고,<br class="pc">
             B2B, B2C 등 여러 고객향 서비스를 마크업하며 다양한 UI를 경험해<br class="pc">
             <strong>웹표준과 크로스브라우징을 지킨 시맨틱한 반응형 마크업</strong>이 가능합니다.
           </p>
           <p>
-            프리랜서, 팀원, 컨택 시니어, 모회사 파견, UI 파트장으로 일했고,<br class="pc">
+            프리랜서, 팀원, 컨택 시니어, 모회사 파견, UX LAB 파트장으로 일했고,<br class="pc">
             개발팀 내 유일 포지션으로 여러 서비스를 동시에 맡기도 했습니다.<br class="pc">
-            그래서 <strong>어떤 포지션과도 원활히 협업</strong>하고, 서비스 종류에 제한 없이 유연하게 일할 수 있습니다.<br class="pc">
+            최근 폐렴 백오피스 팀에서는 <strong>모든 PR을 직접 실행해 보며 리뷰</strong>해, 프론트와 어긋난 필드를 미리 찾았습니다.<br class="pc">
             퍼블리싱을 하면서 프론트엔드 개발자로 성장하고 싶다는 바람이 늘 있었고,<br class="pc">
             화면 뒤의 API와 데이터도 직접 알고 싶었습니다.<br class="pc">
             AI 활용과 함께 기획부터 데이터 분석, 프론트엔드, 백엔드까지 서비스 전체를 만들어 보고 싶어<br class="pc">
